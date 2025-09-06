@@ -1,0 +1,24 @@
+<h1>Checkout</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+
+  <div>
+    <label for="address">Address</label>
+    <input id="address" type="text" formControlName="address" placeholder="Enter your shipping address" />
+
+    <div *ngIf="form.controls['address'].touched && form.controls['address'].invalid" style="color: red; font-size: 0.9em;">
+      Address is required
+    </div>
+  </div>
+
+
+  <button type="submit" [disabled]="loading || form.invalid">
+    {{ loading ? 'Placing Order...' : 'Place Order' }}
+  </button>
+</form>
+
+
+<p *ngIf="doneMsg" [style.color]="doneMsg.includes('successfully') ? 'green' : 'red'">
+  {{ doneMsg }}
+</p>

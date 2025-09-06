@@ -1,0 +1,41 @@
+<div class="signArea">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <!-- عنوان -->
+    <i (click)="closeForm()" class="fa-solid fa-x"></i>
+    <h1>Login</h1>
+
+    <!-- محتوى الفورم -->
+    <div class="content">
+      <div class="leftSide">
+        <div class="area">
+          <i class="fa-solid fa-envelope"></i>
+          <label>Email</label>
+          <input type="email" formControlName="email"/>
+          <div class="err" *ngIf="form.controls.email.invalid && form.controls.email.touched">
+            Valid email required
+          </div>
+        </div>
+      </div>
+
+      <div class="rightSide">
+        <div class="area">
+          <i class="fa-solid fa-key"></i>
+          <label>Password</label>
+          <input type="password" formControlName="password"/>
+          <div class="err" *ngIf="form.controls.password.invalid && form.controls.password.touched">
+            Min 6 chars
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- زرار -->
+    <div class="bottomContent">
+      <button [disabled]="loading || form.invalid" type="submit">
+        {{ loading ? '...' : 'Login' }}
+      </button>
+      <p class="error" *ngIf="errorMsg">{{errorMsg}}</p>
+      <p>Don't have an account? <a routerLink="/register">Register</a></p>
+    </div>
+  </form>
+</div>

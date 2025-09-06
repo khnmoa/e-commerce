@@ -1,0 +1,183 @@
+.products-component {
+  padding: 20px;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+.products-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-header-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.products-header-actions .products-btn-primary {
+  background: #2563eb;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.products-header-actions .products-btn-primary:hover {
+  background: #1e40af;
+}
+
+.products-content-area {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products-table th,
+.products-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #374151;
+}
+
+.products-table th {
+  background: #f3f4f6;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #111827;
+}
+
+.products-table tr:hover {
+  background: #f9fafb;
+}
+
+/* صور المنتجات */
+.products-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+/* حالات المنتج */
+.status-active {
+  padding: 4px 10px;
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-inactive {
+  padding: 4px 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-deleted {
+  padding: 4px 10px;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-not-deleted {
+  padding: 4px 10px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* أزرار الأكشن */
+.products-action-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.products-btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.products-btn-edit {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.products-btn-edit:hover {
+  background: #bae6fd;
+}
+
+.products-btn-delete {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.products-btn-delete:hover {
+  background: #fecaca;
+}
+
+.products-btn-restore {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.products-btn-restore:hover {
+  background: #a7f3d0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .products-table th,
+  .products-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .products-header-title {
+    font-size: 20px;
+  }
+
+  .products-image {
+    width: 40px;
+    height: 40px;
+  }
+}

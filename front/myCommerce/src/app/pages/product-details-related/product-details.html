@@ -1,0 +1,23 @@
+<div *ngIf="loading">Loading...</div>
+
+<div class="grid" *ngIf="!loading">
+   <div class="relatedP">
+      <h1 >Related Products</h1>
+    </div>
+  <div *ngFor="let item of productList" class="card">
+    <h6 [style.display]="item.stock_quantity > 0 ? 'none': 'unset'">
+      {{ item.stock_quantity <= 0 ? 'Out of Stock': '' }}
+    </h6>
+    <img [src]="item.images[0] ||  'assets/images/placeholder.jpg' " alt="{{item.name}}">
+
+    <h4>{{ item.name }}</h4>
+    <p>{{ item.description }}</p>
+    <h2>{{ item.price }} EGP</h2>
+ <button
+  [disabled]="item.stock_quantity <= 0"
+  [routerLink]="item.stock_quantity > 0 ? ['/products', item._id] : null">
+  {{ item.stock_quantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+</button>
+
+  </div>
+</div>

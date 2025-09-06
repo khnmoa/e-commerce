@@ -1,0 +1,16 @@
+<div *ngIf="product" class="product-detail">
+  <div class="images">
+    <img [src]="product.images[0] || 'assets/images/placeholder.png'" alt="{{product.name}}">
+  </div>
+  <div class="info">
+    <h2>{{ product.name }}</h2>
+    <p class="price">
+      {{ product.price }} EGP
+    </p>
+    <p>{{ product.description }}</p>
+    <p *ngIf="product.stock_quantity <= 0" class="out-stock">Out of Stock</p>
+    <button [disabled]="product.stock_quantity <= 0">
+      {{ product.stock_quantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+    </button>
+  </div>
+</div>

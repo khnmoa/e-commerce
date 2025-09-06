@@ -1,0 +1,22 @@
+<div class="cart-container">
+  <h2>Your Shopping Cart</h2>
+
+
+  <div *ngIf="cartItems.length === 0" class="empty">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <app-cart-item
+    *ngFor="let item of cartItems"
+    [product]="item.product"
+    [quantity]="item.quantity"
+    (remove)="removeItem($event)"
+    (increase)="increaseQuantity($event)"
+    (decrease)="decreaseQuantity($event)">
+  </app-cart-item>
+
+  <div *ngIf="cartItems.length > 0" class="cart-summary">
+    <h3>Total Price: {{ getTotalPrice() }} EGP</h3>
+    <button class="checkout">Proceed to Checkout</button>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+
+
+
+<nav class="nav">
+  <a routerLink="/" class="logo">MyCommerce</a>
+
+  <div class="links">
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    <a routerLink="/faq" routerLinkActive="active">FAQ</a>
+    <a routerLink="/testimonial" routerLinkActive="active">testimonial</a>
+    <a routerLink="/order" routerLinkActive="active">order</a>
+
+  </div>
+
+  <div class="auth">
+
+    <ng-container *ngIf="user; else guest">
+      <div class="user-menu" (click)="toggleDropdown()">
+        <img [src]=" 'assets/images/avatar-man.png'" alt="Avatar" class="avatar">
+        <span>{{ user.name }}</span>
+
+        <div class="dropdown" [class.show]="dropdownOpen">
+          <a routerLink="/profile">Profile</a>
+          <a routerLink="/order">Orders</a>
+
+
+          <ng-container *ngIf="user.role === 'admin'">
+            <a routerLink="/dashboard">Dashboard</a>
+            <a routerLink="/dashboard/users">Users</a>
+            <a routerLink="/dashboard/products">Products</a>
+            <a routerLink="/dashboard/orders">Orders Management</a>
+          </ng-container>
+
+          <a (click)="logout()">Logout</a>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- المستخدم مش مسجل -->
+    <ng-template #guest>
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-template>
+  </div>
+</nav>

@@ -1,0 +1,99 @@
+.orders-component {
+  padding: 20px;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+.orders-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orders-header-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.orders-content-area {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #374151;
+}
+
+.orders-table th {
+  background: #f3f4f6;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #111827;
+}
+
+.orders-table tr:hover {
+  background: #f9fafb;
+}
+
+.orders-status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* حالات مختلفة */
+.orders-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.orders-status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.orders-status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Dropdown لتغيير الحالة */
+.orders-status-select {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orders-status-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+

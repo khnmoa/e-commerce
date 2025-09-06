@@ -1,0 +1,61 @@
+.product-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.images {
+  flex: 1;
+  min-width: 300px;
+}
+
+.images img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+}
+
+.info {
+  flex: 2;
+  min-width: 300px;
+}
+
+.info h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.info .price {
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.info del {
+  color: #aaa;
+  margin-left: 8px;
+}
+
+.info p {
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #244353;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.out-stock {
+  color: red;
+  font-weight: 600;
+}

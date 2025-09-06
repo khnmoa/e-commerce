@@ -1,0 +1,59 @@
+<app-banner></app-banner>
+
+<h2 class="section-title">Latest Products</h2>
+<app-several-products></app-several-products>
+
+<section class="shopInfos">
+  <div class="card" *ngFor="let item of shopCards">
+    <i class="fa-solid {{ item.icon }}"></i>
+    <h4>{{ item.header }}</h4>
+    <p>
+      {{
+        item.header === 'Fast Delivery' ? 'Get your orders delivered in record time, straight to your door!' :
+        item.header === 'Free Shipping' ? 'Enjoy free shipping on all orders across Egypt!' :
+        item.header === 'Best Quality' ? 'We provide top-quality products you can trust and enjoy!' :
+        ''
+      }}
+    </p>
+  </div>
+</section>
+
+<section class="arrivals">
+  <main class="container">
+    <div class="infos">
+      <h1>New Arrivals</h1>
+      <p>Explore the latest trends and fresh arrivals — stylish, top-quality, and just for you!</p>
+    </div>
+  </main>
+</section>
+
+<div class="bestS">
+  <h1>Best Selling</h1>
+</div>
+
+<!-- Loading -->
+<div *ngIf="loading" class="loading">Loading...</div>
+
+<!-- Products Grid -->
+<div class="grid" *ngIf="!loading">
+  <div *ngFor="let p of products | slice:0:10" class="card">
+    <div class="img-wrapper">
+      <img [src]="p.images[0] || '../../../assets/images/placeholder.jpg'" alt="{{p.name}}">
+      <div class="out-stock" *ngIf="p.stock <= 0">Out of Stock</div>
+    </div>
+
+    <h3>{{ p.name }}</h3>
+    <p class="price">{{ p.price }} EGP
+      <!-- <span *ngIf="p.price.beforeDiscount">
+        <del>{{ p.price.beforeDiscount }}</del>
+      </span> -->
+    </p>
+
+    <button class="details-btn" [routerLink]="['/products', p._id]">View Details</button>
+  </div>
+</div>
+
+<!-- View More -->
+<div class="view-more-container">
+  <button routerLink="/products" class="view-more-btn">View More Products</button>
+</div>

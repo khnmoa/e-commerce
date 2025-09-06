@@ -1,0 +1,24 @@
+
+<h1>Products</h1>
+
+<div class="filters">
+  <input [(ngModel)]="q" placeholder="Search..." (ngModelChange)="loadProducts()">
+
+  <select [(ngModel)]="categoryId" (change)="loadProducts()">
+    <option value="">All categories</option>
+    >
+  </select>
+
+  <select [(ngModel)]="sort" (change)="loadProducts()">
+    <option value="name">Sort by Name</option>
+    <option value="price">Sort by Price</option>
+  </select>
+
+  <select [(ngModel)]="dir" (change)="loadProducts()">
+    <option value="asc">Asc</option>
+    <option value="desc">Desc</option>
+  </select>
+</div>
+
+
+<app-several-products></app-several-products>

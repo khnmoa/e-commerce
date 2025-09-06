@@ -1,0 +1,83 @@
+
+.profile-page__container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+.profile-form__title {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.profile-form__title:first-child {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-form__title:last-of-type {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+
+.profile-form__input,
+.profile-form__textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-form__input:focus,
+.profile-form__textarea:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.profile-form__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.profile-form__button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.profile-form__button:hover {
+  background: #0056b3;
+}
+
+.profile-form__button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .profile-page__container {
+    padding: 1.5rem;
+  }
+
+  .profile-form__button {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+  }
+}

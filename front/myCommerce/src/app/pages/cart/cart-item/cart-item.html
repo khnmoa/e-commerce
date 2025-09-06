@@ -1,0 +1,14 @@
+<div class="cart-item">
+  <img [src]="product.images[0] || 'assets/images/placeholder.png'" alt="{{ product.name }}" width="80">
+  <div class="info">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price }} EGP</p>
+    <div class="quantity">
+      <button (click)="decreaseQty()">-</button>
+      <span>{{ quantity }}</span>
+      <button (click)="increaseQty()">+</button>
+    </div>
+    <p>Total: {{ product.price * quantity }} EGP</p>
+    <button (click)="removeItem()"> Remove</button>
+  </div>
+</div>

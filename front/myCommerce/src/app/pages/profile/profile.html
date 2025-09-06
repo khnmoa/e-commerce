@@ -1,0 +1,12 @@
+<div class="profile-page__container">
+  <form [formGroup]="profileForm" (ngSubmit)="onSave()" class="profile-form">
+    <h2 class="profile-form__title">Welcome {{ user?.name }}</h2>
+    <h3 class="profile-form__title">Update Profile</h3>
+
+    <input type="text" class="profile-form__input" placeholder="Full Name" formControlName="fullName">
+    <input type="tel" class="profile-form__input" placeholder="Phone Number" formControlName="phone">
+    <textarea class="profile-form__textarea" placeholder="Address" formControlName="address"></textarea>
+
+    <button type="submit" class="profile-form__button">Save Changes</button>
+  </form>
+</div>

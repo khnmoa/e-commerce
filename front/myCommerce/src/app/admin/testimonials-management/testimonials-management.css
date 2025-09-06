@@ -1,0 +1,96 @@
+/* ===== Testimonials Component Layout ===== */
+.testimonials-component {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+.products-layout {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.08);
+}
+
+.products-header {
+  border-bottom: 2px solid #eee;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+
+.products-header-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===== Table Styling ===== */
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.products-table th,
+.products-table td {
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.products-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #444;
+}
+
+.products-table tbody tr:hover {
+  background: #f1f5f9;
+  transition: 0.2s;
+}
+
+/* ===== User Profile in Table ===== */
+.products-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.products-user-name {
+  font-weight: 500;
+  color: #111827;
+}
+
+/* ===== Buttons Styling ===== */
+.products-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.products-btn-sm {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.products-btn-delete {
+  background: #ef4444;
+  color: #fff;
+}
+
+.products-btn-delete:hover {
+  background: #dc2626;
+}
+
+.products-content-area p {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  margin-top: 20px;
+}

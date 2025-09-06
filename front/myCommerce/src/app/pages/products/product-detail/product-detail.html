@@ -1,0 +1,47 @@
+<div *ngIf="loading">Loading...</div>
+
+<section *ngIf="!loading && product">
+  <h1>{{ product.name }}</h1>
+
+  <img
+    [src]="product.images[0] || 'assets/images/placeholder.png'"
+    style="max-width: 320px"
+    alt="{{ product.name }}"
+  />
+
+  <p>{{ product.description }}</p>
+  <p><b>{{ product.price }} EGP</b></p>
+
+  <p *ngIf="product.stock > 0">In stock: {{ product.stock }}</p>
+  <p *ngIf="product.stock === 0">Out of stock</p>
+
+  <!-- ✅ Add to Cart Section -->
+  <!-- <div *ngIf="product.stock > 0" class="add-to-cart">
+
+
+    <label>
+      Quantity:
+      <input
+        type="number"
+        [(ngModel)]="quantity"
+        min="1"
+        [max]="product.stock"
+      />
+    </label> -->
+    <div class="add-to-cart">
+  <label>
+    Quantity:
+    <input
+      type="number"
+      [(ngModel)]="quantity"
+      min="1"
+    />
+  </label>
+  <button (click)="addToCart()">Add to Cart</button>
+</div>
+
+
+ <!-- <button (click)="addToCart(product)">Add to Cart</button> -->
+
+</section>
+<app-product-details></app-product-details>

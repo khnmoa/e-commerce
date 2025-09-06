@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 24px 0;
+  color: #222;
+}
+
+/* Shop Info Cards */
+.shopInfos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: 50px 0;
+}
+
+.shopInfos .card {
+  background-color: #04212F;
+  color: white;
+  padding: 40px;
+  width: 280px;
+  text-align: center;
+  border-radius: 8px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.shopInfos .card i {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.shopInfos .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(4,33,47,0.6);
+}
+
+/* Arrivals Section */
+.arrivals {
+  height: 400px;
+  width: 100%;
+  background-image: url("../../../assets/images/arrivals.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.infos {
+  margin-left: 50px;
+  color: white;
+}
+
+.infos h1 {
+  font-size: 50px;
+  color: red;
+}
+
+.infos p {
+  font-size: 20px;
+  color: white;
+}
+
+/* Best Selling */
+.bestS {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+  position: relative;
+}
+
+.bestS h1 {
+  background-color: white;
+  padding: 0 20px;
+  font-size: 24px;
+  color: #244353;
+}
+
+.bestS::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: #ccc;
+  top: 50%;
+  z-index: -1;
+}
+
+/* Products Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 20px;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Image Wrapper + Out of Stock Ribbon */
+.img-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Out of Stock */
+.out-stock {
+  position: absolute;
+  transform: rotate(-39deg);
+  background-color: red;
+  color: #fff;
+  padding: 5px 20px;
+  left: -22px;
+  top: 10px;
+  z-index: 10;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Product name */
+.card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Price styling */
+.card .price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.card .price del {
+  margin-left: 6px;
+  color: #999;
+  font-weight: 400;
+}
+
+/* Details Button Hidden By Default */
+.details-btn {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: #1e90ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, opacity 0.3s;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Show Button on Hover */
+.card:hover .details-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.details-btn:hover {
+  background-color: #0f71d0;
+}
+
+/* View More Button */
+.view-more-container {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.view-more-btn {
+  padding: 12px 24px;
+  background-color: #244353;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.view-more-btn:hover {
+  background-color: #3a5a70;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .shopInfos .card {
+    width: 100%;
+  }
+  .infos {
+    margin-left: 20px;
+    text-align: center;
+  }
+  .arrivals {
+    height: 300px;
+  }
+  .img-wrapper img {
+    height: 150px;
+  }
+  .card h3 {
+    font-size: 16px;
+  }
+  .card .price {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,220 @@
+/* المنطقة الخارجية */
+.signArea {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px) brightness(30%);
+  font-family: "Poppins", sans-serif;
+  z-index: 999;
+}
+
+/* الفورم */
+form {
+  width: 750px;
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  position: relative;
+  animation: smoothSlide 0.8s ease-in-out forwards;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+}
+
+/* رسالة النجاح */
+small.success {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: green;
+}
+
+/* رسالة الخطأ */
+p.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* أيقونة الإغلاق */
+.fa-x {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 20px;
+  width: 50px;
+  height: 35px;
+  background-color: #7C2AE6;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom-left-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fa-x:hover {
+  background-color: red;
+  box-shadow: 0 2px 15px rgba(255, 0, 0, 0.6);
+}
+
+/* العنوان */
+form h1 {
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+form h1::after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 3px;
+  background-color: #7C2AE6;
+  bottom: -8px;
+  left: 0;
+  border-radius: 5px;
+}
+
+/* المحتوى الرئيسي */
+form .content {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+/* كل حقل */
+.content .area, .bottomContent .imageArea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 15px;
+  position: relative;
+}
+
+/* الأيقونة جوه الحقل */
+.area i, .imageArea i {
+  position: absolute;
+  top: 38px;
+  left: 10px;
+  color: #7C2AE6;
+}
+
+/* input */
+.area input, 
+.imageArea input {
+  width: 300px;
+  height: 40px;
+  padding-left: 35px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.area input:focus, 
+.imageArea input:focus {
+  border-color: #7C2AE6;
+  box-shadow: 0 0 5px rgba(124, 42, 230, 0.4);
+}
+
+/* input لو فيه error */
+input.ng-dirty.ng-invalid {
+  border: 2px solid red;
+}
+
+/* الجزء السفلي */
+.bottomContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bottomContent h3 {
+  margin-bottom: 5px;
+}
+
+/* gender */
+.bottomContent .chooseArea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.chooseArea .choose {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* زرار */
+form button {
+  height: 45px;
+  border: none;
+  border-radius: 8px;
+  background-color: #7C2AE6;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+form button:hover:not(:disabled) {
+  background-color: #670bdf;
+  box-shadow: 0 0 10px rgba(124, 42, 230, 0.6);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  form {
+    width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  form h1 {
+    text-align: center;
+    font-size: 22px;
+  }
+
+  form h1::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  form .content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .area input, .imageArea input {
+    width: 100%;
+  }
+
+  .bottomContent {
+    align-items: center;
+  }
+
+  .bottomContent button {
+    width: 100%;
+  }
+}

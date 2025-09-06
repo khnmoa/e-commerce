@@ -1,0 +1,97 @@
+<div class="signArea" (click)="everyWhere($event)">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    
+    <!-- رسائل النجاح أو الخطأ -->
+    @if (success) {
+      <small class="success">
+        <i class="fa-solid fa-circle-check"></i>
+        Account created successfully
+      </small>
+    }
+    @else if (errorMsg) {
+      <p class="error">
+        <i class="fa-solid fa-circle-info"></i>
+        {{errorMsg}}
+      </p>
+    }
+
+    <!-- زرار إغلاق -->
+    <i class="fa-solid fa-x" (click)="closeForm()"></i>
+
+    <h1>Register</h1>
+
+    <div class="content">
+      <!-- الجزء الشمال -->
+      <div class="leftSide">
+        <div class="area">
+          <i class="fa-solid fa-user"></i>
+          <label for="">Name</label>
+          <input type="text" formControlName="name" />
+        </div>
+
+        <div class="area">
+          <i class="fa-solid fa-envelope"></i>
+          <label for="">Email</label>
+          <input type="email" formControlName="email" />
+        </div>
+
+        <div class="area">
+          <i class="fa-solid fa-phone"></i>
+          <label for="">Phone</label>
+          <input type="text" formControlName="phone" />
+        </div>
+
+        <div class="area">
+          <i class="fa-solid fa-map"></i>
+          <label for="">Address</label>
+          <input type="text" formControlName="address" />
+        </div>
+      </div>
+
+      <!-- الجزء اليمين -->
+      <div class="rightSide">
+        <div class="area">
+          <i class="fa-solid fa-lock"></i>
+          <label for="">Password</label>
+          <input type="password" formControlName="password" />
+        </div>
+         <div class="area">
+          <i class="fa-solid fa-lock"></i>
+          <label for="">passwordConfirm</label>
+          <input type="password" formControlName="password" />
+        </div>
+
+        <div class="area">
+          <i class="fa-solid fa-image"></i>
+          <label for="">Avatar (URL)</label>
+          <input type="text" formControlName="avatar" />
+        </div>
+
+        <div class="area">
+          <i class="fa-solid fa-image-portrait"></i>
+          <label for="">Age</label>
+          <input type="number" formControlName="age" />
+        </div>
+
+        <h3>Gender</h3>
+        <div class="chooseArea">
+          <div class="choose">
+            <input type="radio" value="MALE" formControlName="gender" />
+            <label>Male</label>
+          </div>
+          <div class="choose">
+            <input type="radio" value="FEMALE" formControlName="gender" />
+            <label>Female</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الزرار -->
+    <div class="bottomContent">
+      <button [disabled]="loading || form.invalid" type="submit">
+        {{ loading ? '...' : 'Create Account' }}
+      </button>
+    </div>
+  </form>
+</div>

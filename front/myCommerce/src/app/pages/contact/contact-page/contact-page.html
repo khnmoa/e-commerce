@@ -1,0 +1,21 @@
+<h1>Contact Us</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Category</label>
+  <select formControlName="category">
+    <option value="">-- Select Category --</option>
+    <option value="complain">Complain</option>
+    <option value="question">Normal Question</option>
+  </select>
+  <br><br>
+
+  <label>Email</label>
+  <input type="email" formControlName="email" />
+  <br><br>
+
+  <label>Message</label>
+  <textarea rows="4" formControlName="message"></textarea>
+  <br><br>
+
+  <button [disabled]="form.invalid" type="submit">Send</button>
+</form>
